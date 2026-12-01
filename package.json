@@ -1,6 +1,6 @@
 {
     "name": "pokemon-picker",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "🎨 Pick your Pokémon from Pokédex!",
     "type": "module",
     "license": "MIT",
