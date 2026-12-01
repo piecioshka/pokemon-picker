@@ -70,6 +70,5 @@
     { "name": "Zygarde", "types": ["Dragon", "Ground"] },
     { "name": "Diancie", "types": ["Rock", "Fairy"] },
     { "name": "Hoopa", "types": ["Psychic", "Ghost"] },
-    { "name": "Hoopa", "types": ["Psychic", "Dark"] },
     { "name": "Volcanion", "types": ["Fire", "Water"] }
 ]

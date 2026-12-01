@@ -21,7 +21,7 @@ const gen5 = JSON.parse(readFileSync(join(__dirname, './pokedex/generation-5.jso
 const gen6 = JSON.parse(readFileSync(join(__dirname, './pokedex/generation-6.json'), 'utf-8'));
 const gen7 = JSON.parse(readFileSync(join(__dirname, './pokedex/generation-7.json'), 'utf-8'));
 
-// List of 756 Pokémons.
+// List of 809 Pokémons (generations 1-7), ordered by National Pokédex number.
 const pokemons = [
     ...gen1, ...gen2, ...gen3,
     ...gen4, ...gen5, ...gen6,
@@ -45,8 +45,8 @@ function setupIndex(pokemon, index) {
  *
  * @returns {Array<Pokémon>}
  */
-function all() {
-    return pokemons;
+export function all() {
+    return pokemons.slice();
 }
 
 /**
@@ -57,43 +57,41 @@ function all() {
  * @param {number} index
  * @returns {Pokémon|undefined} Object with create details or undefined value.
  */
-function at(index) {
+export function at(index) {
     return pokemons[index - 1];
 }
 
 /**
- * Get list of Pokémons by type.
- * WARNING: you must put correct format of type.
+ * Get list of Pokémons by type (letter case is ignored).
  *
  * @param {string} type Pokémons type, ex. Fire, Water
  * @returns {Array<Pokémon>}
  */
-function byType(type) {
-    return pokemons.filter((pokemon) => pokemon.types.includes(type));
+export function byType(type) {
+    const wanted = String(type).toLowerCase();
+    return pokemons.filter((pokemon) =>
+        pokemon.types.some((item) => item.toLowerCase() === wanted)
+    );
 }
 
 /**
- * Get Pokémon by it's name.
+ * Get Pokémon by its name (letter case is ignored).
  *
  * @param {string} name Pokémons name.
  * @returns {Pokémon|undefined} Return first Pokémon on the list (probably this list should be never bigger that 1.
  */
-function byName(name) {
-    return pokemons.find((pokemon) => pokemon.name === name);
+export function byName(name) {
+    const wanted = String(name).toLowerCase();
+    return pokemons.find((pokemon) => pokemon.name.toLowerCase() === wanted);
 }
 
 /**
- * Returns random digit from section, between start and finish.
+ * Returns a random Pokémon from the whole list.
  *
- * @returns {Pokémon|undefined}
+ * @returns {Pokémon}
  */
-function randomize() {
-    let index = Math.random() * (size() - 1);
-
-    // Cast semi-random index from float to integer.
-    index = parseInt(index, 10);
-
-    return pokemons[index];
+export function randomize() {
+    return pokemons[Math.floor(Math.random() * size())];
 }
 
 /**
@@ -101,9 +99,11 @@ function randomize() {
  *
  * @returns {number}
  */
-function size() {
+export function size() {
     return pokemons.length;
 }
+
+export { at as byIndex };
 
 // Public API
 

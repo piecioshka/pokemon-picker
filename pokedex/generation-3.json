@@ -99,9 +99,6 @@
     { "name": "Feebas", "types": ["Water"] },
     { "name": "Milotic", "types": ["Water"] },
     { "name": "Castform", "types": ["Normal"] },
-    { "name": "Castform", "types": ["Fire"] },
-    { "name": "Castform", "types": ["Water"] },
-    { "name": "Castform", "types": ["Ice"] },
     { "name": "Kecleon", "types": ["Normal"] },
     { "name": "Shuppet", "types": ["Ghost"] },
     { "name": "Banette", "types": ["Ghost"] },
@@ -136,8 +133,5 @@
     { "name": "Groudon", "types": ["Ground"] },
     { "name": "Rayquaza", "types": ["Dragon", "Flying"] },
     { "name": "Jirachi", "types": ["Steel", "Psychic"] },
-    { "name": "Deoxys", "types": ["Psychic"] },
-    { "name": "Deoxys", "types": ["Psychic"] },
-    { "name": "Deoxys", "types": ["Psychic"] },
     { "name": "Deoxys", "types": ["Psychic"] }
 ]

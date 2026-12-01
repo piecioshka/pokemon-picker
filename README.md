@@ -18,7 +18,7 @@ So I made this project to randomly select Pokémon.
 
 I use [bulbapedia.bulbagarden.net][0] to get index, name and types.<br />
 
-**Pokémon database size: 756**
+**Pokémon database size: 809** _(generations 1-7)_
 
 ![](./images/logo.png)
 
@@ -33,8 +33,14 @@ npm install pokemon-picker
 ```
 
 ```javascript
+import pokemon from "pokemon-picker";
+// or pick single functions
+import { byName, randomize } from "pokemon-picker";
+// CommonJS (Node.js 20.19+ / 22.12+)
 const pokemon = require("pokemon-picker");
 ```
+
+The database contains 809 Pokémons (generations 1-7). The `index` of every Pokémon is its National Pokédex number.
 
 ### `pokemon.all(): Array<Pokémon>`
 
@@ -48,7 +54,7 @@ Return Pokémon object or `undefined` value.
 
 Parameters:
 
-- `index` - number of create from the list.
+- `index` - National Pokédex number, starting from `1`.
 
 ### `pokemon.byName(name: string): Pokémon`
 
@@ -56,7 +62,7 @@ Returns Pokémon object or `undefined` value.
 
 Parameters:
 
-- `name` - Pokémon name.
+- `name` - Pokémon name (letter case is ignored).
 
 ### `pokemon.byType(type: string): Array<Pokémon>`
 
@@ -64,7 +70,7 @@ Returns list of Pokémons with type.
 
 Parameters:
 
-- `type` - Pokémon type.
+- `type` - Pokémon type, e.g. `Fire` (letter case is ignored).
 
 ### `pokemon.randomize(): Pokémon`
 
@@ -104,18 +110,18 @@ pokemon-picker --help
 ## Examples
 
 ```javascript
-const pokemon = require("pokemon-picker");
+import pokemon from "pokemon-picker";
 
 pokemon.all(); // ... returns whole list of Pokémons
 
-pokemon.byIndex(0); // => { "index": 1, "name": "Bulbasaur", "types": ["Grass", "Poison"] }
+pokemon.byIndex(1); // => { "index": 1, "name": "Bulbasaur", "types": ["Grass", "Poison"] }
 pokemon.at(76); // => { "index": 76, "name": "Golem", "types": ["Rock", "Ground"] }
 pokemon.byIndex(151); // => { "index": 151, "name": "Mew", "types": ["Psychic"] }
 
 pokemon.byName("Pikachu"); // => { name: 'Pikachu', types: [ 'Electric' ], index: 25 }
 pokemon.byType("Fire"); // => ... list of Fire Pokémons
 
-pokemon.size(); // 756 (all known creatures)
+pokemon.size(); // 809 (generations 1-7)
 
 pokemon.randomize(); // => { "index": 135, "name": "Electabuzz", "types": ["Electric"] }
 pokemon.randomize(); // => { "index": 65, "name": "Alakazam", "types": ["Psychic"] }

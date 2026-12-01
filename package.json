@@ -27,7 +27,7 @@
     },
     "files": [
         "pokedex",
-        "cli.js",
+        "bin",
         "index.js",
         "package.json",
         "README.md",
